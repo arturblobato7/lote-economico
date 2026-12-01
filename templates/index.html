@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lote Econômico da Padaria</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Lote Econômico da Padaria</h1>
+        <p>Descubra quantos sacos de farinha comprar por pedido para gastar o mínimo no ano.</p>
+    </header>
+
+    <main>
+        <section class="cartao">
+            <h2>Dados da padaria</h2>
+            <form id="formulario">
+                <label>Nome do cliente
+                    <input name="nome_cliente" value="Padaria da Dona Raimunda">
+                </label>
+                <label>Demanda anual (sacos de 50 kg por ano)
+                    <input name="demanda_anual" type="number" step="any" value="374" required>
+                </label>
+                <label>Custo de cada pedido (frete + tempo), em R$
+                    <input name="custo_pedido" type="number" step="any" value="80" required>
+                </label>
+                <label>Preço de um saco, em R$
+                    <input name="preco_unitario" type="number" step="any" value="170" required>
+                </label>
+                <label>Taxa de manutenção do estoque por ano (0.20 = 20%)
+                    <input name="taxa_manutencao" type="number" step="any" value="0.20" required>
+                </label>
+                <label>Capacidade do depósito (sacos) <span class="opcional">opcional</span>
+                    <input name="capacidade_estoque" type="number" step="any" value="30">
+                </label>
+                <label>Quantos sacos compra hoje por pedido <span class="opcional">opcional</span>
+                    <input name="lote_atual" type="number" step="any" value="8">
+                </label>
+                <button type="submit">Calcular</button>
+            </form>
+            <p id="mensagem_erro" class="erro"></p>
+        </section>
+
+        <section id="resultado" class="cartao escondido">
+            <h2>Recomendação</h2>
+            <p id="texto_recomendacao" class="destaque"></p>
+            <div id="numeros" class="grade"></div>
+            <canvas id="grafico" width="640" height="300"></canvas>
+            <p class="legenda">Curva do custo total anual CT(Q). Ponto azul: mínimo da curva. Ponto laranja: quantidade recomendada.</p>
+
+            <h3>Como a solução foi escolhida</h3>
+            <ol id="justificativa"></ol>
+
+            <h3>Sensibilidade (se cada dado subir 20%)</h3>
+            <ul id="sensibilidade"></ul>
+        </section>
+
+        <section class="cartao">
+            <h2>Histórico de cálculos</h2>
+            <div class="acoes">
+                <a href="/api/exportar" class="botao">Exportar CSV</a>
+                <form id="formulario_importar">
+                    <input type="file" name="arquivo" accept=".csv">
+                    <button type="submit">Importar CSV</button>
+                </form>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Cliente</th>
+                        <th>Demanda</th>
+                        <th>Lote recomendado</th>
+                        <th>Custo anual (R$)</th>
+                        <th>Economia (R$)</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela_historico"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

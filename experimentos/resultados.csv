@@ -1,0 +1,6 @@
+cenario,q_sympy,q_harris,q_busca_numerica,segunda_derivada,restricao_ativa,lote_recomendado,custo_recomendado,custo_atual,economia_anual
+Padaria base (Dona Raimunda),41.95,41.95,41.95,0.8104,True,30,1507.33,3876.0,2368.67
+Padaria base sem limite de deposito,41.95,41.95,41.95,0.8104,False,42,1426.38,3876.0,2449.62
+Frete mais caro (S=150),57.45,57.45,57.45,0.5919,False,57,1953.21,7148.5,5195.29
+Preco de referencia CEPEA SP (148.37),44.91,44.91,44.91,0.6608,False,45,1332.55,3858.7,2526.14
+Padaria maior (D=900),65.08,65.08,65.08,0.5224,False,65,2212.69,4306.0,2093.31

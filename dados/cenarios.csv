@@ -1,0 +1,6 @@
+nome,demanda_anual,custo_pedido,preco_unitario,taxa_manutencao,capacidade_estoque,lote_atual
+Padaria base (Dona Raimunda),374,80,170,0.20,30,8
+Padaria base sem limite de deposito,374,80,170,0.20,,8
+Frete mais caro (S=150),374,150,170,0.20,,8
+Preco de referencia CEPEA SP (148.37),374,80,148.37,0.20,,8
+Padaria maior (D=900),900,80,170,0.20,,18
